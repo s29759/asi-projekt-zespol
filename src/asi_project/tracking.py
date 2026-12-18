@@ -9,8 +9,6 @@ from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from typing import Any
 
-import wandb
-
 
 def get_git_sha(repo_root: Path | str = ".") -> str:
     try:
@@ -83,6 +81,8 @@ def log_wandb_run(
     project: str | None = None,
     tags: list[str] | None = None,
 ) -> str | None:
+    import wandb
+
     resolved_entity = entity or os.getenv("WANDB_ENTITY") or None
     resolved_project = project or os.getenv("WANDB_PROJECT") or "asi-project"
     resolved_sha = git_sha or get_git_sha()
