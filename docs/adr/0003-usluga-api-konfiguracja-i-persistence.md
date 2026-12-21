@@ -7,7 +7,7 @@
 
 ## Kontekst
 
-W Sprincie 4 należało wystawić model produkcyjny jako usługę HTTP gotową do uruchomienia w kontenerze Docker. Główne ograniczenia to konfiguracja przez zmienne środowiskowe bez sekretów w repozytorium, podstawowa autoryzacja, logowanie predyckji oraz możliwość wyłącznia zapisu do bazy w testach i CI. 
+W Sprincie 4 należało wystawić model produkcyjny jako usługę HTTP gotową do uruchomienia w kontenerze Docker. Główne ograniczenia to konfiguracja przez zmienne środowiskowe bez sekretów w repozytorium, podstawowa autoryzacja, logowanie predyckji oraz możliwość wyłącznia zapisu do bazy w testach i CI.
 
 ## Rozważone opcje
 
