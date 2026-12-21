@@ -26,7 +26,9 @@ W Sprincie 4 należało wystawić model produkcyjny jako usługę HTTP gotową d
 Proponujemy drugi wariant (`FastAPI` + `pydantic-settings` + `X-API-Key` +
 `SQLAlchemy 2.0`). Zapewnia on typowaną konfigurację środowiska, łatwe
 wyłączenie zapisu do SQLite w testach oraz bezpieczne logowanie predykcji
-bez `API_KEY` i surowego `payload`.
+bez `API_KEY` i surowego `payload`. Model produkcyjny (`medium_60s`) pochodzi z wyników treningu ze Sprintu 3 i nie wrzucamy go na GitHuba.
+Do kontenera Dockera trafia jako podpięty folder przy uruchomieniu (dzięki temu nie trzeba budować obrazu od nowa, jak zmieni się model).
+Przy starcie API program sprawdza ścieżkę do pliku z modelem zapisaną w zmiennej `MODEL_PATH` i wczytuje go raz do pamięci, żeby nie ładować go z dysku przy każdym zapytaniu `/predict`.
 
 | Wielkość | Wartość | Skąd pochodzi |
 |---|---|---|
