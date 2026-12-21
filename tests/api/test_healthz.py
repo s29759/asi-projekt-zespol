@@ -10,7 +10,8 @@ def test_healthz_is_public_and_model_loads_once(monkeypatch):
     monkeypatch.setenv("MODEL_PATH", "test-package")
     monkeypatch.setenv("API_KEY", "test-key")
 
-    loader = Mock(return_value=(object(), {"git_sha": "abc123"}))
+    metadata = {"model_name": "autogluon_medium_60s", "git_sha": "399395e123"}
+    loader = Mock(return_value=(object(), metadata))
     monkeypatch.setattr(api, "load_model_package", loader)
 
     with TestClient(api.app) as client:
@@ -19,7 +20,7 @@ def test_healthz_is_public_and_model_loads_once(monkeypatch):
             assert response.status_code == 200
             assert response.json() == {
                 "status": "ok",
-                "model_version": "abc123",
+                "model_version": "autogluon_medium_60s@399395e",
                 "persistence": "disabled",
             }
 

@@ -21,7 +21,8 @@ def test_predict(monkeypatch):
     model.predict.return_value = [1]
     model.predict_proba.return_value = pd.DataFrame({1: [0.8], 0: [0.2]})
     metadata = {
-        "git_sha": "abc123",
+        "model_name": "autogluon_medium_60s",
+        "git_sha": "399395e123",
         "features": features,
         "positive_class": "1",
     }
@@ -34,13 +35,16 @@ def test_predict(monkeypatch):
         assert response.json() == {
             "label": 1,
             "churn_probability": 0.8,
-            "model_version": "abc123",
+            "model_version": "autogluon_medium_60s@399395e",
         }
 
         assert client.post("/predict", json={}, headers=headers).status_code == 422
         assert client.post("/predict", json=payload).status_code == 401
 
+        assert client.post("/predict", json={}).status_code == 401
+
         wrong_headers = {"X-API-Key": "wrong"}
+        assert client.post("/predict", json={}, headers=wrong_headers).status_code == 401
         assert client.post("/predict", json=payload, headers=wrong_headers).status_code == 401
 
     model.predict.assert_called_once()

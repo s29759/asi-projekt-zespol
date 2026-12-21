@@ -2,7 +2,7 @@ from contextlib import asynccontextmanager
 from typing import Annotated
 
 import pandas as pd
-from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
 
 from asi_project.api.repository import PredictionRepository
 from asi_project.api.schemas import PredictRequest, PredictResponse
@@ -19,7 +19,7 @@ async def lifespan(app: FastAPI):
     app.state.settings = settings
     app.state.model = model
     app.state.model_metadata = metadata
-    app.state.model_version = metadata["git_sha"]
+    app.state.model_version = f"{metadata['model_name']}@{metadata['git_sha'][:7]}"
     app.state.repository = PredictionRepository(
         mode=settings.persistence_mode,
         database_url=settings.database_url,
@@ -40,15 +40,15 @@ def healthz(request: Request):
     }
 
 
-@app.post("/predict", response_model=PredictResponse)
-def predict(
-    payload: PredictRequest,
-    request: Request,
+def require_api_key(
     api_key: Annotated[str | None, Header(alias=API_KEY_HEADER)] = None,
-):
+) -> None:
     if not verify_api_key(api_key):
         raise HTTPException(status_code=401, detail="Invalid or missing API key")
 
+
+@app.post("/predict", response_model=PredictResponse, dependencies=[Depends(require_api_key)])
+def predict(payload: PredictRequest, request: Request):
     state = request.app.state
     metadata = state.model_metadata
     values = payload.model_dump(by_alias=True)
