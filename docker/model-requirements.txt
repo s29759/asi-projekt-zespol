@@ -1,0 +1,3 @@
+# Biblioteki do wczytania modelu production. Wersja jak w metadata.json pakietu modelu.
+# medium_60s to LightGBM + ensemble, więc catboost i wandb nie są potrzebne w obrazie.
+autogluon.tabular[lightgbm]==1.6.3

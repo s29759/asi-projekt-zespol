@@ -1,0 +1,12 @@
+# Domyślnie nic nie trafia do obrazu (dane, .env, wandb, .git). Dopuszczamy tylko to, co potrzebne.
+*
+!constraints.txt
+!pyproject.toml
+!README.md
+!requirements/
+!docker/model-requirements.txt
+!src/
+
+**/__pycache__
+**/*.egg-info
+**/.DS_Store

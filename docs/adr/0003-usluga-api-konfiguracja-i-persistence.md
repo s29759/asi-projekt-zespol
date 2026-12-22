@@ -34,7 +34,8 @@ Przy starcie API program sprawdza ścieżkę do pliku z modelem zapisaną w zmie
 |---|---|---|
 | Czas wykonania testów warstwy API (`pytest tests/api`) | 2,08 s (13 testów) | lokalne uruchomienie `pytest tests/api`|
 | Rozmiar bazy SQLite w trybie `disabled` | 0 B (plik nie jest tworzony) | `tests/api/test_repository.py` / `repository.py`|
-| Rozmiar obrazu Docker API | do uzupełnienia po merge'u Dockera | `docker images`|
+| Rozmiar obrazu Docker API | 1,23 GB (bez modelu, model podpinany folderem) | `docker images`|
+| Pamięć kontenera z wczytanym modelem | działa z limitem 512 MB, smoke test przechodzi | `docker run --memory 512m`, `docker stats`|
 
 ## Odrzucone alternatywy
 
@@ -57,3 +58,4 @@ o zarządzanie sekretami, cloud persistence (np. GCP) i docelowy deployment.
 | Data | Zmiana |
 |---|---|
 | 2026-12-21 | utworzenie (szkic S4) |
+| 2026-12-22 | rozmiar obrazu i test pamięci po dodaniu Dockerfile |
