@@ -7,7 +7,8 @@ from asi_project.auth import verify_api_key
 from asi_project.settings import get_settings
 
 
-def test_get_settings_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_get_settings_defaults(monkeypatch: pytest.MonkeyPatch, tmp_path) -> None:
+    monkeypatch.chdir(tmp_path)  # bez lokalnego .env, który nadpisałby wartości domyślne
     monkeypatch.delenv("API_KEY", raising=False)
     monkeypatch.delenv("PERSISTENCE_MODE", raising=False)
     monkeypatch.delenv("DATABASE_URL", raising=False)
