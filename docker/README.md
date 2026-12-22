@@ -32,3 +32,33 @@ wynik. **Pełny trening i pobieranie W&B nie są częścią smoke testu API.**
 
 Obraz musi umieć wczytać wybrany model ze Sprintu 3, dlatego wersje bibliotek
 modelowych muszą być zgodne z pakietem modelu; sam `preflight-s4.txt` nie wystarczy.
+
+## Jak uruchamiamy API u nas
+
+1. Pobierz model production z W&B (raz, potrzebne `wandb login`):
+
+   ```bash
+   wandb artifact get s29759-asi-project/asi-projekt/churn-model:production --root data/06_models/production
+   ```
+
+2. Zbuduj obraz. Do obrazu nie trafia ani model, ani dane, ani `.env` (`.dockerignore`):
+
+   ```bash
+   docker build -f docker/api.Dockerfile -t asi-api:s4 .
+   ```
+
+3. W `.env` (kopia `.env.example`) ustaw `API_KEY` i `PERSISTENCE_MODE=sql`. Ścieżki w kontenerze
+   podajemy przez `-e`, bo `.env.example` ma ścieżki do uruchamiania bez Dockera.
+   Model podpinamy jako folder tylko do odczytu (ADR-3), baza leży na wolumenie `asi-state`:
+
+   ```bash
+   docker run -d --name asi-api --memory 512m -p 8000:8000 --env-file .env -e MODEL_PATH=/app/model -e DATABASE_URL=sqlite:////app/state/predictions.db -v "$(pwd)/data/06_models/production:/app/model:ro" -v asi-state:/app/state asi-api:s4
+   ```
+
+4. Smoke test. Token bierze z `.env`, rekordy liczy w kontenerze:
+
+   ```bash
+   python scripts/smoke_api.py --container asi-api --expect-persistence sql
+   ```
+
+Sprzątanie: `docker rm -f asi-api`. Baza zostaje, usuwa ją dopiero `docker volume rm asi-state`.
