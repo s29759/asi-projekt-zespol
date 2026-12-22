@@ -27,7 +27,7 @@ użyte warianty.
 | 4 | Włączenie API | `gcloud services enable run.googleapis.com artifactregistry.googleapis.com secretmanager.googleapis.com logging.googleapis.com` | API włączone | OK | włączone: `run`, `artifactregistry`, `secretmanager`, `logging` |
 | 5 | Uprawnienia IAM w projekcie | `gcloud projects get-iam-policy <id>` | znana lista ról studenta | nie testowano | do sprawdzenia przed Sprintem 6 |
 | 6 | Dodanie prowadzącej jako Viewer (warunkowe, nie jest DoD) | `gcloud projects add-iam-policy-binding <id> --member=user:<email> --role=roles/viewer` | operacja dozwolona albo nie | nie testowano | brak uprawnień nie wpływa na zaliczenie |
-| 7 | Repozytorium Artifact Registry | `gcloud artifacts repositories create <repo> --repository-format=docker --location=<region>` | repozytorium istnieje | nie testowano | do sprawdzenia przed Sprintem 6 |
+| 7 | Repozytorium Artifact Registry | `gcloud artifacts repositories create <repo> --repository-format=docker --location=<region>` | repozytorium istnieje | OK | utworzono repo `asi` (docker, `europe-central2`) |
 | 8 | Push obrazu `linux/amd64` | `gcloud auth configure-docker <region>-docker.pkg.dev`, `docker buildx build --platform=linux/amd64 ... --push` | obraz w rejestrze | nie testowano | do sprawdzenia przed Sprintem 6 |
 | 9 | Publiczny deploy Cloud Run | `gcloud run deploy hello --image=us-docker.pkg.dev/cloudrun/container/hello --region=<region> --allow-unauthenticated` | URL odpowiada | nie testowano | polityki organizacji mogą blokować dostęp publiczny |
 | 10 | Ustawienia usługi | `--memory`, `--timeout`, `--min-instances=0`, `--session-affinity` | ustawienia przyjęte | nie testowano | wymagane dla UI w Streamlit |
@@ -41,7 +41,7 @@ użyte warianty.
 
 | Obszar | Wynik | Konsekwencja dla Sprintów 4–6 |
 |---|---|---|
-| Artifact Registry | API włączone | gotowe do testu push obrazu w kolejnych krokach |
+| Artifact Registry | OK | repozytorium `asi` utworzone w `europe-central2`, gotowe pod push obrazu |
 | Cloud Run (w tym dostęp publiczny) | API włączone | gotowe do testu deployu w kolejnych krokach |
 | Secret Manager | API włączone | gotowe do testu sekretów w kolejnych krokach |
 | Cloud Logging | API włączone | gotowe do testu odczytu logów w kolejnych krokach |
